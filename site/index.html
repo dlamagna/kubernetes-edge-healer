@@ -12,15 +12,8 @@
   <meta property="og:description" content="edge-healer: a gossip-based self-healing agent that lets Kubernetes edge nodes recreate lost Pods while the control plane is unreachable. Paper, poster, code and an interactive demo.">
   <meta property="og:url" content="https://dlamagna.github.io/kubernetes-edge-healer/">
   <meta name="twitter:card" content="summary">
-  <script>
-    /* Theme before first paint: the saved choice, else light (see common/js/theme.js). */
-    (function () {
-      var t;
-      try { t = localStorage.getItem('edge-healer-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <!-- Shared look: theme, header and footer from dlamagna.github.io (see common/css/theme.css) -->
+  <script src="https://dlamagna.github.io/assets/js/chrome.js" data-project="Kubernetes Edge-Healer" data-project-url="https://dlamagna.github.io/kubernetes-edge-healer/" data-wrap="full"></script>
   <link rel="stylesheet" href="common/css/base.css">
   <link rel="stylesheet" href="common/css/site.css">
   <link rel="stylesheet" href="demo/css/demo.css">
@@ -147,7 +140,6 @@
   <h1>edge-healer</h1>
   <div class="header-end">
     <nav data-site-nav="home" aria-label="Site"></nav>
-    <div class="theme-toggle" data-theme-toggle></div>
   </div>
 </header>
 

@@ -1,0 +1,46 @@
+/* Offline fallback: a copy of https://dlamagna.github.io/assets/css/theme.css (design tokens).
+   Online, the shared file loads after this one and takes over. Refresh the copy when the shared tokens change. */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eef1f4;
+  --text: #1f2328;
+  --muted: #59636e;        /* 6.3:1 on --bg */
+  --border: #d1d9e0;
+  --accent: #0969da;       /* 5.2:1 on --bg, used for links and the primary button */
+  --accent-strong: #0550ae;
+  --on-accent: #ffffff;
+  --tag-bg: #ddf4ff;
+  --tag-text: #0550ae;
+  --todo-bg: #fff6db;
+  --todo-text: #6b4b00;
+  --todo-border: #e3c565;
+  --ok: #1a7f37;
+  --shadow: none;
+  --radius: 6px;
+  --wrap: 1080px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #11161d;
+  --text: #e6edf3;
+  --muted: #9aa5b1;      /* 7.6:1 on --bg */
+  --border: #30363d;
+  --accent: #58a6ff;     /* 7.9:1 on --bg */
+  --accent-strong: #79c0ff;
+  --on-accent: #04142e;
+  --tag-bg: #0c2340;
+  --tag-text: #79c0ff;
+  --todo-bg: #33290d;
+  --todo-text: #f3d98a;
+  --todo-border: #7a6420;
+  --ok: #3fb950;
+  --shadow: none;
+}

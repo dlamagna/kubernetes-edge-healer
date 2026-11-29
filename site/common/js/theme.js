@@ -4,26 +4,23 @@
  * Light / dark theme: the header toggle and live theme changes. The colours themselves
  * are CSS tokens in ../css/theme.css.
  *
- * The choice ('light' | 'dark', default 'light') is stored in
- * localStorage[THEME_KEY]. The resolved theme is <html data-theme="light|dark">. Each page
- * sets it before first paint with the same inline script in <head>, ahead of its stylesheets
- * (keep the copies in index.html and docs/blog/index.html in sync):
+ * The choice ('light' | 'dark', default 'light') is stored in localStorage[THEME_KEY] ('theme', shared
+ * with the home page and the other project sites). The resolved theme is <html data-theme="light|dark">.
+ * Each page includes, in its <head>, ahead of its stylesheets:
  *
- *   (function () {
- *     var t;
- *     try { t = localStorage.getItem('edge-healer-theme'); } catch (e) {}
- *     if (t !== 'light' && t !== 'dark') t = 'light';
- *     document.documentElement.setAttribute('data-theme', t);
- *   })();
+ *   <script src="https://dlamagna.github.io/assets/js/chrome.js" data-project="Kubernetes Edge-Healer" ...></script>
  *
- * and loads this module, which renders the Light / Dark toggle into every [data-theme-toggle]
- * element and syncs other open pages through the storage event. The OS setting
+ * which applies the saved theme before first paint, loads the shared tokens and adds the shared site
+ * header (with the light/dark switch) and footer.
+ *
+ * Pages load this module for live theme changes. It can still render a Light / Dark toggle into any
+ * [data-theme-toggle] element (none is used now: the shared header has the switch) and syncs other open pages through the storage event. The OS setting
  * (prefers-color-scheme) is deliberately ignored. On every change of the resolved theme it dispatches
  * `themechange` on window (detail: { theme, preference }); charts that compute colours in
  * JS listen for it (onThemeChange) and redraw.
  */
 
-export const THEME_KEY = 'edge-healer-theme';
+export const THEME_KEY = 'theme'; // shared with every dlamagna.github.io site (chrome.js writes the same key)
 const CHOICES = [
   { value: 'light', label: 'Light', title: 'Light theme',
     icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
